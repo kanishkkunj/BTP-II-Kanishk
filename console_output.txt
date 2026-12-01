@@ -1,0 +1,79 @@
+==========================================================================
+ADAPTIVE SURROGATE SELECTION IN EDGE NETWORKS VIA Q-LEARNING
+Kanishk Kunj (202201080) | PC434 B.Tech Project | DAU Gandhinagar
+==========================================================================
+
+[Network under test]
+  surrogate            CPU load     memory   RTT(ms)   speed    drop
+  S0-EdgeRouter       0.55+-0.22  0.50+-0.08         4    1.00   0.010
+  S1-HomeGateway      0.40+-0.08  0.40+-0.05        20    1.00   0.010
+  S2-SetTopBox        0.30+-0.06  0.84+-0.05        50    1.50   0.020
+  S3-MobilePeer       0.25+-0.15  0.25+-0.10         8    2.50   0.100
+  S4-MicroCloudlet    0.65+-0.06  0.30+-0.04        10    0.70   0.005
+  (speed factor and drop probability are LATENT: the broker cannot
+   measure them, it can only infer them from task outcomes)
+
+[E1] Training the Q-Learning broker
+  training Q-Learning: 120 episodes x 500 tasks = 60,000 decisions
+    episode   20  eps=0.460  reward/task= -1.024  failures= 4.00%  states=44
+    episode   40  eps=0.204  reward/task= -0.928  failures= 2.80%  states=52
+    episode   60  eps=0.090  reward/task= -0.872  failures= 1.60%  states=54
+    episode   80  eps=0.050  reward/task= -0.913  failures= 2.40%  states=57
+    episode  100  eps=0.050  reward/task= -0.848  failures= 0.60%  states=59
+    episode  120  eps=0.050  reward/task= -0.809  failures= 0.60%  states=61
+  done: 61 of 243 reachable states learnt, 60,000 Q-updates, final eps=0.050
+
+[Baseline tuning] Grid search over WSR weights (training data only)
+  searched 21 weight vectors; best = w1=0.2, w2=0.0, w3=0.8 (reward/task=-1.359)
+
+[E2] Evaluation: 10 unseen scenarios x 5,000 tasks, identical for every broker
+  Random       reward/task= -1.283  failures= 6.83%  latency= 252.6 ms
+  Round-Robin  reward/task= -1.287  failures= 6.94%  latency= 252.6 ms
+  WSR          reward/task= -1.658  failures= 9.30%  latency= 328.9 ms
+  WSR-Tuned    reward/task= -1.323  failures= 6.55%  latency= 266.2 ms
+  Q-Learning   reward/task= -0.815  failures= 0.80%  latency= 195.4 ms
+
+[E3] Control: latent heterogeneity removed (is the baseline being treated fairly?)
+  (all surrogates given identical speed factor 1.00 and drop probability 0.020)
+  training Q-Learning (transparent): 120 episodes x 500 tasks = 60,000 decisions
+    episode   20  eps=0.460  reward/task= -0.912  failures= 4.40%  states=44
+    episode   40  eps=0.204  reward/task= -0.860  failures= 4.00%  states=52
+    episode   60  eps=0.090  reward/task= -0.812  failures= 3.40%  states=54
+    episode   80  eps=0.050  reward/task= -0.766  failures= 2.60%  states=57
+    episode  100  eps=0.050  reward/task= -0.732  failures= 2.00%  states=59
+    episode  120  eps=0.050  reward/task= -0.770  failures= 2.60%  states=61
+  searched 21 weight vectors; best = w1=0.8, w2=0.0, w3=0.2 (reward/task=-0.668)
+  Random       reward/task= -1.114  failures= 6.00%  latency= 216.4 ms
+  Round-Robin  reward/task= -1.114  failures= 6.03%  latency= 216.2 ms
+  WSR          reward/task= -0.662  failures= 1.97%  latency= 143.7 ms
+  WSR-Tuned    reward/task= -0.658  failures= 2.19%  latency= 140.1 ms
+  Q-Learning   reward/task= -0.713  failures= 2.21%  latency= 153.9 ms
+  remaining Q-Learning advantage over WSR-Tuned: -8.4% (compare with the main experiment)
+
+[E4] Non-stationary network: S1-HomeGateway silently starts dropping 35% of tasks
+  Random       failures: before= 7.02% after=14.86% recovered(last 25%)=14.80%  reward/task -1.288 -> -1.627
+  Round-Robin  failures: before= 7.02% after=13.38% recovered(last 25%)=13.08%  reward/task -1.293 -> -1.550
+  WSR          failures: before= 9.68% after= 9.74% recovered(last 25%)= 9.68%  reward/task -1.684 -> -1.674
+  WSR-Tuned    failures: before= 6.62% after= 6.04% recovered(last 25%)= 6.24%  reward/task -1.339 -> -1.316
+  Q-Learning   failures: before= 1.14% after= 2.08% recovered(last 25%)= 1.64%  reward/task -0.806 -> -0.864
+
+[E5] State-space ablation: compact state vs. full state
+  training Q-Learning (full state): 120 episodes x 500 tasks = 60,000 decisions
+    episode   20  eps=0.460  reward/task= -1.228  failures= 6.60%  states=3529
+    episode   40  eps=0.204  reward/task= -1.094  failures= 4.60%  states=5296
+    episode   60  eps=0.090  reward/task= -1.180  failures= 5.40%  states=6587
+    episode   80  eps=0.050  reward/task= -1.026  failures= 2.80%  states=7606
+    episode  100  eps=0.050  reward/task= -1.124  failures= 4.00%  states=8478
+    episode  120  eps=0.050  reward/task= -1.066  failures= 4.60%  states=9263
+  full state: visited 12,193 of 14,348,907 nominal states, reward/task=-1.069, failures=4.20%
+
+[Summary] Q-Learning vs. the best static baseline
+  best static baseline: Random
+  reward/task : -1.283 -> -0.815   (+36.4%)
+  failure rate: 6.83% -> 0.80%   (-88.3%)
+  latency     : 252.6 ms -> 195.4 ms   (-22.7%)
+
+  results written to  results/
+  figures/ and the PDF report are generated next.
+
+  total simulation time: 17.6 s

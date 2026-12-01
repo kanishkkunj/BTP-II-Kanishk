@@ -1,0 +1,281 @@
+{
+  "config": {
+    "surrogates": [
+      {
+        "name": "S0-EdgeRouter",
+        "cpu_mean": 0.55,
+        "cpu_sigma": 0.22,
+        "mem_mean": 0.5,
+        "mem_sigma": 0.08,
+        "lat_mean": 4.0,
+        "lat_sigma": 1.0,
+        "speed_factor": 1.0,
+        "drop_prob": 0.01
+      },
+      {
+        "name": "S1-HomeGateway",
+        "cpu_mean": 0.4,
+        "cpu_sigma": 0.08,
+        "mem_mean": 0.4,
+        "mem_sigma": 0.05,
+        "lat_mean": 20.0,
+        "lat_sigma": 3.0,
+        "speed_factor": 1.0,
+        "drop_prob": 0.01
+      },
+      {
+        "name": "S2-SetTopBox",
+        "cpu_mean": 0.3,
+        "cpu_sigma": 0.06,
+        "mem_mean": 0.84,
+        "mem_sigma": 0.05,
+        "lat_mean": 50.0,
+        "lat_sigma": 5.0,
+        "speed_factor": 1.5,
+        "drop_prob": 0.02
+      },
+      {
+        "name": "S3-MobilePeer",
+        "cpu_mean": 0.25,
+        "cpu_sigma": 0.15,
+        "mem_mean": 0.25,
+        "mem_sigma": 0.1,
+        "lat_mean": 8.0,
+        "lat_sigma": 4.0,
+        "speed_factor": 2.5,
+        "drop_prob": 0.1
+      },
+      {
+        "name": "S4-MicroCloudlet",
+        "cpu_mean": 0.65,
+        "cpu_sigma": 0.06,
+        "mem_mean": 0.3,
+        "mem_sigma": 0.04,
+        "lat_mean": 10.0,
+        "lat_sigma": 2.0,
+        "speed_factor": 0.7,
+        "drop_prob": 0.005
+      }
+    ],
+    "alpha": 0.1,
+    "gamma": 0.9,
+    "eps_start": 1.0,
+    "eps_min": 0.05,
+    "eps_decay": 0.96,
+    "train_episodes": 120,
+    "tasks_per_episode": 500,
+    "eval_tasks": 5000,
+    "eval_seeds": 10,
+    "beta": 4.0,
+    "r_fail": 5.0,
+    "arrival_rate": 2.0,
+    "disc_cuts": [
+      0.45,
+      0.7
+    ],
+    "wsr_weights": [
+      0.4,
+      0.3,
+      0.3
+    ],
+    "wsr_tuned_weights": [
+      0.2,
+      0.0,
+      0.8
+    ],
+    "wsr_grid_size": 21
+  },
+  "evaluation": {
+    "Random": {
+      "mean_reward": -1.2828383962248648,
+      "mean_reward_ci": 0.011550959514718163,
+      "failure_rate": 6.828,
+      "failure_rate_ci": 0.2714094818617147,
+      "avg_completion_ms": 252.60830460163916,
+      "avg_completion_ms_ci": 0.7942422739739273,
+      "picks_pct": [
+        20.192,
+        19.632,
+        20.14,
+        19.936,
+        20.1
+      ],
+      "causes": {
+        "ok": 46586,
+        "cpu": 854,
+        "mem": 1202,
+        "disconnect": 1358
+      }
+    },
+    "Round-Robin": {
+      "mean_reward": -1.2870831583652866,
+      "mean_reward_ci": 0.012028131321509306,
+      "failure_rate": 6.936,
+      "failure_rate_ci": 0.2980116817993699,
+      "avg_completion_ms": 252.58990367867455,
+      "avg_completion_ms_ci": 0.8330559062225394,
+      "picks_pct": [
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "causes": {
+        "ok": 46532,
+        "cpu": 847,
+        "mem": 1181,
+        "disconnect": 1440
+      }
+    },
+    "WSR": {
+      "mean_reward": -1.6582507644361872,
+      "mean_reward_ci": 0.008346740321522307,
+      "failure_rate": 9.297999999999998,
+      "failure_rate_ci": 0.18612089547746485,
+      "avg_completion_ms": 328.92031814323883,
+      "avg_completion_ms_ci": 1.4332797669781578,
+      "picks_pct": [
+        6.908,
+        0.986,
+        0.0,
+        91.842,
+        0.264
+      ],
+      "causes": {
+        "ok": 45351,
+        "cpu": 0,
+        "mem": 0,
+        "disconnect": 4649
+      }
+    },
+    "WSR-Tuned": {
+      "mean_reward": -1.3227947321804845,
+      "mean_reward_ci": 0.01228333563820165,
+      "failure_rate": 6.554,
+      "failure_rate_ci": 0.20825249802423332,
+      "avg_completion_ms": 266.22401468692766,
+      "avg_completion_ms_ci": 2.0411863066960323,
+      "picks_pct": [
+        52.04,
+        0.002,
+        0.0,
+        47.474,
+        0.484
+      ],
+      "causes": {
+        "ok": 46723,
+        "cpu": 610,
+        "mem": 0,
+        "disconnect": 2667
+      }
+    },
+    "Q-Learning": {
+      "mean_reward": -0.8153068235015267,
+      "mean_reward_ci": 0.0028911850110822407,
+      "failure_rate": 0.8,
+      "failure_rate_ci": 0.07060837847671557,
+      "avg_completion_ms": 195.38924039523812,
+      "avg_completion_ms_ci": 0.702626984603224,
+      "picks_pct": [
+        22.058,
+        33.372,
+        0.08,
+        0.508,
+        43.982
+      ],
+      "causes": {
+        "ok": 49600,
+        "cpu": 0,
+        "mem": 3,
+        "disconnect": 397
+      }
+    }
+  },
+  "best_static_baseline": "Random",
+  "shock": {
+    "Random": {
+      "pre_fail": 7.020000000000004,
+      "post_fail": 14.859999999999996,
+      "tail_fail": 14.800000000000002,
+      "pre_reward": -1.2881537867475519,
+      "post_reward": -1.6261183726370423,
+      "tail_reward": -1.6265005681486318
+    },
+    "Round-Robin": {
+      "pre_fail": 7.020000000000004,
+      "post_fail": 13.380000000000003,
+      "tail_fail": 13.080000000000002,
+      "pre_reward": -1.292602495906828,
+      "post_reward": -1.5599743297122415,
+      "tail_reward": -1.5501828248441094
+    },
+    "WSR": {
+      "pre_fail": 9.68,
+      "post_fail": 9.740000000000004,
+      "tail_fail": 9.68,
+      "pre_reward": -1.6842461453863165,
+      "post_reward": -1.6720252797466546,
+      "tail_reward": -1.6736203620439567
+    },
+    "WSR-Tuned": {
+      "pre_fail": 6.620000000000004,
+      "post_fail": 6.040000000000001,
+      "tail_fail": 6.240000000000001,
+      "pre_reward": -1.3386405201386504,
+      "post_reward": -1.2936738443414944,
+      "tail_reward": -1.3158490647493821
+    },
+    "Q-Learning": {
+      "pre_fail": 1.1399999999999966,
+      "post_fail": 2.080000000000004,
+      "tail_fail": 1.639999999999997,
+      "pre_reward": -0.8056756861041963,
+      "post_reward": -0.8838593030870983,
+      "tail_reward": -0.8636561477206159
+    }
+  },
+  "ablation": {
+    "mean_reward": -1.0690974258533177,
+    "mean_reward_ci": 0.0046158390960588675,
+    "failure_rate": 4.196,
+    "failure_rate_ci": 0.15044267952353885,
+    "avg_completion_ms": 224.2307211288131,
+    "avg_completion_ms_ci": 1.0042290658836208,
+    "states_visited": 12193,
+    "nominal_states": 14348907
+  },
+  "control_transparent": {
+    "Random": {
+      "mean_reward": -1.1136901420762961,
+      "failure_rate": 5.999999999999999,
+      "avg_completion_ms": 216.40693047306817
+    },
+    "Round-Robin": {
+      "mean_reward": -1.1142804782833393,
+      "failure_rate": 6.029999999999999,
+      "avg_completion_ms": 216.23511046517083
+    },
+    "WSR": {
+      "mean_reward": -0.661636875686202,
+      "failure_rate": 1.966,
+      "avg_completion_ms": 143.660091495186
+    },
+    "WSR-Tuned": {
+      "mean_reward": -0.6576208647204018,
+      "failure_rate": 2.19,
+      "avg_completion_ms": 140.10030072404976
+    },
+    "Q-Learning": {
+      "mean_reward": -0.7126696543511643,
+      "failure_rate": 2.214,
+      "avg_completion_ms": 153.9001762776982
+    },
+    "gap_vs_wsr_tuned_pct": -8.37090070950947
+  },
+  "training": {
+    "states_visited": 68,
+    "q_updates": 60000,
+    "final_epsilon": 0.05
+  }
+}
